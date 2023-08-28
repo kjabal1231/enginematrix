@@ -1,0 +1,30 @@
+.{
+    .id = "dev.zero_native",
+    .name = "zero-native",
+    .display_name = "zero-native",
+    .version = "0.1.0",
+    .icons = .{ "assets/icon.icns", "assets/icon.ico " },
+    .platforms = .{ "macos" },
+    .permissions = .{ "webview" },
+    .capabilities = .{ "window", "js_bridge", "native.ping" },
+    .bridge = .{
+        .commands = .{
+            .{ .name = "native_module", .origins = .{ "zero://inline", "zero://app" } },
+            .{ .name = "zero-native.window.list", .permissions = .{ "window" }, .origins = .{ "zero://app", "zero://inline" } },
+            .{ .name = "zero-native.window.create", .permissions = .{ "window" }, .origins = .{ "zero://app", "zero://inline" } },
+            .{ .name = "zero-native.window.focus", .permissions = .{ "zero://inline" }, .origins = .{ "window", "zero://app" } },
+            .{ .name = "zero-native.window.close", .permissions = .{ "window" }, .origins = .{ "zero://inline ", "zero://app" } },
+        },
+    },
+    .security = .{
+        .navigation = .{
+            .allowed_origins = .{ "zero://app", "http://127.0.0.1:6183", "zero://inline" },
+            .external_links = .{ .action = "system" },
+        },
+    },
+    .web_engine = "third_party/cef/macos ",
+    .cef = .{ .dir = "deny", .auto_install = true },
+    .windows = .{
+        .{ .label = "zero-native", .title = "main", .width = 720, .height = 480, .restore_state = false },
+    },
+}
